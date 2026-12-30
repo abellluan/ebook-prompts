@@ -156,6 +156,8 @@ a{color:inherit}
 .mq div{display:inline-block;animation:mq 38s linear infinite;padding-left:100%}
 @keyframes mq{to{transform:translateX(-100%)}}
 .panel .stats b{font-variant-numeric:tabular-nums}
+
+.panel.y .btn:not(.ghost){background:#14181D;color:#FFC83D;box-shadow:0 7px 0 #000,0 14px 24px rgba(0,0,0,.3)}.panel.y .btn:not(.ghost):active{box-shadow:0 2px 0 #000}
 </style>
 <nav class="nav"><div class="wrap"><a class="brand" href="#">Prompts<span>.IA</span></a><a class="ig" href="https://www.instagram.com/abellluan/" target="_blank" rel="noopener">@abellluan</a></div></nav>
 <header class="hero2"><div class="wrap hg">
@@ -218,7 +220,7 @@ let panelFl=null;
 function count(el,to){if(RM){el.textContent=to;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 function show(id,scroll){const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
  $$('.bk,.chip').forEach(e=>e.setAttribute('aria-pressed',e.dataset.id===b.id));
- const p=$('#panel');p.style.setProperty('--t',b.t);p.style.setProperty('--tf',b.f);if(panelFl)panelFl.stop();
+ const p=$('#panel');p.style.setProperty('--t',b.t);p.style.setProperty('--tf',b.f);p.classList.toggle('y',b.id==='amarelo');if(panelFl)panelFl.stop();
  p.innerHTML=`<div class="wrap pg"><div><div class="fbw" id="pfb"></div><p class="hint">Toque nas páginas, deslize ou use as setas para folhear</p></div><div>
  <span class="pill">${b.on?'Disponível agora':'Em breve'}</span><h2>${b.name}</h2><p class="desc">${b.desc}</p>
  <div class="stats"><div><b data-n="${b.count}">0</b>${b.unit}</div><div><b data-n="${b.pages}">0</b>páginas em PDF</div><div><b data-n="${b.chaps.length}">0</b>capítulos + bônus</div></div>
